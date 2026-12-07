@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}السيارات المتاحة | {{ site.store_name }}{% endblock %}
+{% block content %}<section class="page-banner"><div class="container"><span class="eyebrow">AVAILABLE CARS</span><h1>السيارات المتاحة</h1><p>اختار من مجموعتنا وشوف التفاصيل.</p></div></section>
+<section class="section container"><form class="filter-bar" method="get"><input name="q" value="{{ q }}" placeholder="ابحث بالموديل أو الماركة أو السنة"><select name="condition"><option value="">كل الحالات</option><option value="زيرو" {% if condition=='زيرو' %}selected{% endif %}>زيرو</option><option value="مستعملة" {% if condition=='مستعملة' %}selected{% endif %}>مستعملة</option></select><button class="button" type="submit">بحث</button></form>
+<div class="car-grid">{% for car in cars %}{% include "_car_card.html" %}{% else %}<div class="empty-state">مفيش نتائج مطابقة لبحثك. جرّب تغيّر كلمات البحث.</div>{% endfor %}</div></section>{% endblock %}
