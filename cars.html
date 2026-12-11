@@ -1,4 +1,19 @@
 {% extends "base.html" %}{% block title %}السيارات المتاحة | {{ site.store_name }}{% endblock %}
-{% block content %}<section class="page-banner"><div class="container"><span class="eyebrow">AVAILABLE CARS</span><h1>السيارات المتاحة</h1><p>اختار من مجموعتنا وشوف التفاصيل.</p></div></section>
-<section class="section container"><form class="filter-bar" method="get"><input name="q" value="{{ q }}" placeholder="ابحث بالموديل أو الماركة أو السنة"><select name="condition"><option value="">كل الحالات</option><option value="زيرو" {% if condition=='زيرو' %}selected{% endif %}>زيرو</option><option value="مستعملة" {% if condition=='مستعملة' %}selected{% endif %}>مستعملة</option></select><button class="button" type="submit">بحث</button></form>
-<div class="car-grid">{% for car in cars %}{% include "_car_card.html" %}{% else %}<div class="empty-state">مفيش نتائج مطابقة لبحثك. جرّب تغيّر كلمات البحث.</div>{% endfor %}</div></section>{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">AVAILABLE CARS</span><h1>السيارات المتاحة</h1><p>فلتر حسب اللي يناسبك وشوف التفاصيل.</p></div></section>
+<section class="section container">
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="ابحث بالموديل أو الماركة أو السنة">
+  <select name="brand"><option value="">كل الماركات</option>{% for b in brands %}<option value="{{ b }}" {% if request.args.get('brand')==b %}selected{% endif %}>{{ b }}</option>{% endfor %}</select>
+  <select name="condition"><option value="">كل الحالات</option>{% for c in conditions %}<option value="{{ c }}" {% if request.args.get('condition')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>
+  <select name="transmission"><option value="">كل ناقل الحركة</option>{% for t in transmissions %}<option value="{{ t }}" {% if request.args.get('transmission')==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select>
+  <select name="fuel"><option value="">كل أنواع الوقود</option>{% for f in fuels %}<option value="{{ f }}" {% if request.args.get('fuel')==f %}selected{% endif %}>{{ f }}</option>{% endfor %}</select>
+  <input name="min_price" inputmode="numeric" value="{{ request.args.get('min_price','') }}" placeholder="أقل سعر">
+  <input name="max_price" inputmode="numeric" value="{{ request.args.get('max_price','') }}" placeholder="أعلى سعر">
+  <input name="year_from" inputmode="numeric" value="{{ request.args.get('year_from','') }}" placeholder="سنة الصنع من">
+  <div class="filter-actions"><button class="button" type="submit">تطبيق الفلتر</button><a class="text-link" href="{{ url_for('cars') }}">مسح الكل</a></div>
+</form>
+<p class="results-count">{{ cars|length }} سيارة</p>
+<div class="car-grid">{% for car in cars %}{% include "_car_card.html" %}{% else %}<div class="empty-state">مفيش نتائج مطابقة لبحثك. جرّب تغيّر الفلتر.</div>{% endfor %}</div>
+</section>
+{% endblock %}

@@ -1,3 +1,13 @@
 {% extends "base.html" %}{% block title %}من نحن | {{ site.store_name }}{% endblock %}
-{% block content %}<section class="page-banner"><div class="container"><span class="eyebrow">ABOUT ZAZO3A</span><h1>اختيار العربية الصح يبدأ بالثقة</h1><p>في {{ site.store_name }} بنسهّل عليك رحلة البحث عن سيارتك القادمة.</p></div></section>
-<section class="section container prose"><h2>عن المعرض</h2><p>زعزوعة للسيارات وجهتك لبيع وشراء السيارات الزيرو والمستعملة. هدفنا نقدم تجربة واضحة ومريحة، بمعلومات تساعدك تاخد قرارك بثقة.</p><div class="values-grid"><div><b>01</b><h3>وضوح</h3><p>تفاصيل ومعلومات واضحة عن كل سيارة.</p></div><div><b>02</b><h3>اختيارات</h3><p>مجموعة متنوعة تناسب احتياجات مختلفة.</p></div><div><b>03</b><h3>تواصل</h3><p>فريقنا جاهز يرد على استفساراتك.</p></div></div></section>{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow">ABOUT US</span><h1>من نحن</h1><p>معرض بيختار كل عربية بعناية.</p></div></section>
+<section class="section container prose">
+  <h2>عن {{ site.store_name }}</h2>
+  <p class="pre-line">{{ site.about_text }}</p>
+  <div class="values-grid">
+    <div><b>01</b><h3>شفافية</h3><p>سعر واضح وحالة العربية موضحة من البداية.</p></div>
+    <div><b>02</b><h3>جودة</h3><p>كل عربية بتتشاف وتتفحص قبل ما تتعرض.</p></div>
+    <div><b>03</b><h3>ثقة</h3><p>تعامل محترم من أول مكالمة لحد ما تستلم.</p></div>
+  </div>
+</section>
+{% endblock %}

@@ -1,5 +1,46 @@
 {% extends "base.html" %}{% block title %}{{ car.title }} | {{ site.store_name }}{% endblock %}
-{% block content %}<section class="section container detail-layout"><div class="detail-image">{% if images %}<img id="main-photo" src="{{ url_for('static', filename='uploads/' + images[0]) }}" alt="{{ car.title }}">{% if images|length > 1 %}<div class="thumbs">{% for img in images %}<button type="button" class="thumb" data-src="{{ url_for('static', filename='uploads/' + img) }}"><img src="{{ url_for('static', filename='uploads/' + img) }}" alt=""></button>{% endfor %}</div>{% endif %}{% else %}<div class="image-placeholder"><span>Z</span><small>ZAZO3A AUTO</small></div>{% endif %}</div>
-<div class="detail-copy"><span class="eyebrow">{{ car.brand }} · {{ car.condition }}</span><h1>{{ car.title }}</h1><div class="detail-price">{{ car.price }} <small>جنيه</small></div><p class="detail-description">{{ car.description or 'تواصل معانا لمعرفة المزيد من التفاصيل وحجز معاينة للسيارة.' }}</p>
-<div class="spec-grid"><div><small>سنة الصنع</small><strong>{{ car.model_year or 'غير محدد' }}</strong></div><div><small>الكيلومترات</small><strong>{{ car.mileage or 'غير محدد' }}</strong></div><div><small>ناقل الحركة</small><strong>{{ car.transmission }}</strong></div><div><small>الوقود</small><strong>{{ car.fuel }}</strong></div><div><small>اللون</small><strong>{{ car.color or 'غير محدد' }}</strong></div></div>
-<form class="inquiry-form" method="post" action="{{ url_for('inquiry', car_id=car.id) }}"><h3>مهتم بالسيارة؟</h3><input name="customer_name" required placeholder="الاسم"><input name="phone" required inputmode="tel" placeholder="رقم الموبايل"><textarea name="message" placeholder="رسالتك (اختياري)"></textarea><button class="button button-block">اطلب تفاصيل على واتساب</button></form></div></section>{% endblock %}
+{% block content %}
+<section class="section container detail-layout">
+  <div>
+    <div class="detail-image">{% if images %}<img id="main-photo" src="{{ url_for('static', filename='uploads/' + images[0]) }}" alt="{{ car.title }}">{% else %}<div class="image-placeholder"><span>A</span><small>AUTO CAR</small></div>{% endif %}{% if car.sold %}<span class="sold-badge big">تم البيع</span>{% endif %}</div>
+    {% if images|length > 1 %}<div class="thumbs">{% for img in images %}<button type="button" class="thumb" data-src="{{ url_for('static', filename='uploads/' + img) }}"><img src="{{ url_for('static', filename='uploads/' + img) }}" alt=""></button>{% endfor %}</div>{% endif %}
+  </div>
+  <div class="detail-copy">
+    <span class="eyebrow">{{ car.brand }} · {{ car.condition }}</span>
+    <h1>{{ car.title }}</h1>
+    <div class="detail-price">{{ car.price }} <small>جنيه</small></div>
+    <p class="detail-description">{{ car.description or 'تواصل معانا لمعرفة المزيد من التفاصيل وحجز معاينة للسيارة.' }}</p>
+    <div class="spec-grid">
+      <div><small>سنة الصنع</small><strong>{{ car.model_year or 'غير محدد' }}</strong></div>
+      <div><small>الكيلومترات</small><strong>{{ car.mileage or 'غير محدد' }}</strong></div>
+      <div><small>ناقل الحركة</small><strong>{{ car.transmission }}</strong></div>
+      <div><small>الوقود</small><strong>{{ car.fuel }}</strong></div>
+      <div><small>اللون</small><strong>{{ car.color or 'غير محدد' }}</strong></div>
+    </div>
+    <div class="share-row">
+      <span>شارك:</span>
+      <a href="https://wa.me/?text={{ (car.title ~ ' - ' ~ car.price ~ ' جنيه - ' ~ request.url)|urlencode }}" target="_blank" rel="noopener">واتساب</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.url|urlencode }}" target="_blank" rel="noopener">فيسبوك</a>
+      <button type="button" class="copy-link" onclick="navigator.clipboard && navigator.clipboard.writeText(location.href); this.textContent='تم النسخ ✓';">نسخ الرابط</button>
+    </div>
+    {% if car.sold %}
+      <div class="inquiry-form sold-note"><h3>العربية دي اتباعت</h3><p>شوف العربيات المتاحة التانية تحت.</p><a class="button button-block" href="{{ url_for('cars') }}">تصفح السيارات المتاحة</a></div>
+    {% else %}
+    <form class="inquiry-form" method="post" action="{{ url_for('inquiry', car_id=car.id) }}">
+      <h3>مهتم بالسيارة؟</h3>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input name="customer_name" required placeholder="الاسم">
+      <input name="phone" required inputmode="tel" placeholder="رقم الموبايل">
+      <textarea name="message" placeholder="رسالتك (اختياري)"></textarea>
+      <button class="button button-block">اطلب تفاصيل على واتساب</button>
+    </form>
+    {% endif %}
+  </div>
+</section>
+{% if similar %}
+<section class="section container pt-0">
+  <div class="section-heading"><div><span class="eyebrow">SIMILAR</span><h2>عربيات مشابهة</h2></div><a class="text-link" href="{{ url_for('cars') }}">كل السيارات ←</a></div>
+  <div class="car-grid">{% for car in similar %}{% include "_car_card.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

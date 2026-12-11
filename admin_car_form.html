@@ -1,10 +1,30 @@
 {% extends "admin_base.html" %}{% block admin_content %}
 <div class="admin-heading"><div><span class="eyebrow">VEHICLE MANAGEMENT</span><h1>{{ 'تعديل بيانات السيارة' if car else 'إضافة سيارة جديدة' }}</h1><p>املأ البيانات الأساسية للسيارة.</p></div><a class="text-link" href="{{ url_for('admin_dashboard') }}">← العودة للوحة التحكم</a></div>
 <form class="admin-panel admin-form" method="post" enctype="multipart/form-data">
-<div class="form-grid"><label>اسم السيارة *<input name="title" required value="{{ car.title if car else '' }}" placeholder="مثال: هيونداي إلنترا AD"></label><label>الماركة *<input name="brand" required value="{{ car.brand if car else '' }}" placeholder="هيونداي"></label><label>سنة الصنع<input type="number" name="model_year" min="1950" max="2035" value="{{ car.model_year if car and car.model_year else '' }}"></label><label>السعر بالجنيه *<input name="price" required value="{{ car.price if car else '' }}" placeholder="850000"></label><label>الحالة<select name="condition"><option {% if not car or car.condition=='مستعملة' %}selected{% endif %}>مستعملة</option><option {% if car and car.condition=='زيرو' %}selected{% endif %}>زيرو</option></select></label><label>الكيلومترات<input name="mileage" value="{{ car.mileage if car else '' }}" placeholder="45,000 كم"></label><label>ناقل الحركة<select name="transmission"><option>أوتوماتيك</option><option {% if car and car.transmission=='مانيوال' %}selected{% endif %}>مانيوال</option></select></label><label>نوع الوقود<select name="fuel"><option>بنزين</option><option {% if car and car.fuel=='ديزل' %}selected{% endif %}>ديزل</option><option {% if car and car.fuel=='كهرباء' %}selected{% endif %}>كهرباء</option><option {% if car and car.fuel=='هايبرد' %}selected{% endif %}>هايبرد</option></select></label><label>اللون<input name="color" value="{{ car.color if car else '' }}"></label><label class="full-field">وصف السيارة<textarea name="description" rows="5">{{ car.description if car else '' }}</textarea></label><label class="full-field">صور السيارة (JPG / PNG / WEBP) — تقدر تختار كذا صورة مرة واحدة<input type="file" name="images" multiple accept=".jpg,.jpeg,.png,.webp"><small>أول صورة هتبقى الصورة الرئيسية اللي بتظهر في الكروت. الصور الجديدة بتتضاف لآخر القائمة.</small></label></div>
-<div class="check-row"><label><input type="checkbox" name="featured" {% if car and car.featured %}checked{% endif %}> سيارة مميزة</label><label><input type="checkbox" name="status" {% if not car or car.status %}checked{% endif %}> إظهار السيارة على الموقع</label></div><button class="button">حفظ بيانات السيارة</button></form>
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+  <label>اسم السيارة *<input name="title" required value="{{ car.title if car else '' }}" placeholder="مثال: هيونداي إلنترا AD"></label>
+  <label>الماركة *<input name="brand" required value="{{ car.brand if car else '' }}" placeholder="هيونداي"></label>
+  <label>سنة الصنع<input type="number" name="model_year" min="1950" max="2035" value="{{ car.model_year if car and car.model_year else '' }}"></label>
+  <label>السعر بالجنيه *<input name="price" required value="{{ car.price if car else '' }}" placeholder="850000"></label>
+  <label>الحالة<select name="condition"><option {% if not car or car.condition=='مستعملة' %}selected{% endif %}>مستعملة</option><option {% if car and car.condition=='زيرو' %}selected{% endif %}>زيرو</option></select></label>
+  <label>الكيلومترات<input name="mileage" value="{{ car.mileage if car else '' }}" placeholder="45,000 كم"></label>
+  <label>ناقل الحركة<select name="transmission"><option>أوتوماتيك</option><option {% if car and car.transmission=='مانيوال' %}selected{% endif %}>مانيوال</option></select></label>
+  <label>نوع الوقود<select name="fuel"><option>بنزين</option><option {% if car and car.fuel=='ديزل' %}selected{% endif %}>ديزل</option><option {% if car and car.fuel=='كهرباء' %}selected{% endif %}>كهرباء</option><option {% if car and car.fuel=='هايبرد' %}selected{% endif %}>هايبرد</option></select></label>
+  <label>اللون<input name="color" value="{{ car.color if car else '' }}"></label>
+  <label class="full-field">وصف السيارة<textarea name="description" rows="5">{{ car.description if car else '' }}</textarea></label>
+  <label class="full-field">صور السيارة (JPG / PNG / WEBP) — تقدر تختار كذا صورة مرة واحدة<input type="file" name="images" multiple accept=".jpg,.jpeg,.png,.webp"><small>أول صورة هتبقى الصورة الرئيسية. الصور الجديدة بتتضاف لآخر القائمة.</small></label>
+</div>
+<div class="check-row">
+  <label><input type="checkbox" name="featured" {% if car and car.featured %}checked{% endif %}> سيارة مميزة</label>
+  <label><input type="checkbox" name="status" {% if not car or car.status %}checked{% endif %}> إظهار السيارة على الموقع</label>
+  <label><input type="checkbox" name="sold" {% if car and car.sold %}checked{% endif %}> تم البيع</label>
+</div>
+<button class="button">حفظ بيانات السيارة</button>
+</form>
 {% if car and images %}
 <div class="admin-panel"><div class="panel-heading"><h2>الصور الحالية ({{ images|length }})</h2></div>
-<div class="image-grid">{% for img in images %}<div class="image-item"><img src="{{ url_for('static', filename='uploads/' + img.filename) }}" alt="">{% if loop.first %}<span class="cover-badge">الرئيسية</span>{% endif %}<form method="post" action="{{ url_for('admin_image_delete', car_id=car.id, img_id=img.id) }}" onsubmit="return confirm('تحذف الصورة دي؟');"><button class="danger-link" type="submit">حذف</button></form></div>{% endfor %}</div></div>
+<div class="image-grid">{% for img in images %}<div class="image-item"><img src="{{ url_for('static', filename='uploads/' + img.filename) }}" alt="">{% if loop.first %}<span class="cover-badge">الرئيسية</span>{% endif %}
+  <form method="post" action="{{ url_for('admin_image_delete', car_id=car.id, img_id=img.id) }}" onsubmit="return confirm('تحذف الصورة دي؟');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger-link" type="submit">حذف</button></form></div>{% endfor %}</div></div>
 {% endif %}
 {% endblock %}

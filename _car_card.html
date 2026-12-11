@@ -1,4 +1,7 @@
-<article class="car-card"><a class="car-image" href="{{ url_for('car_detail', car_id=car.id) }}">
-{% if car.image %}<img src="{{ url_for('static', filename='uploads/' + car.image) }}" alt="{{ car.title }}">{% else %}<div class="image-placeholder"><span>Z</span><small>ZAZO3A AUTO</small></div>{% endif %}
-<span class="condition-tag">{{ car.condition }}</span></a><div class="car-info"><div class="car-meta"><span>{{ car.brand }}</span><span>{{ car.model_year or '—' }}</span></div>
-<h3><a href="{{ url_for('car_detail', car_id=car.id) }}">{{ car.title }}</a></h3><div class="car-bottom"><strong>{{ car.price }} <small>جنيه</small></strong><a href="{{ url_for('car_detail', car_id=car.id) }}" aria-label="تفاصيل السيارة">←</a></div></div></article>
+<article class="car-card{% if car.sold %} is-sold{% endif %}"><a class="car-image" href="{{ url_for('car_detail', car_id=car.id) }}">
+{% if car.image %}<img src="{{ url_for('static', filename='uploads/' + car.image) }}" alt="{{ car.title }}" loading="lazy">{% else %}<div class="image-placeholder"><span>A</span><small>AUTO CAR</small></div>{% endif %}
+<span class="condition-tag">{{ car.condition }}</span>{% if car.sold %}<span class="sold-badge">تم البيع</span>{% endif %}</a>
+<div class="car-info"><div class="car-meta"><span>{{ car.brand }}</span><span>{{ car.model_year or '—' }}</span></div>
+<h3><a href="{{ url_for('car_detail', car_id=car.id) }}">{{ car.title }}</a></h3>
+<div class="car-tags"><span>{{ car.transmission }}</span><span>{{ car.fuel }}</span>{% if car.mileage %}<span>{{ car.mileage }}</span>{% endif %}</div>
+<div class="car-bottom"><strong>{{ car.price }} <small>جنيه</small></strong><a href="{{ url_for('car_detail', car_id=car.id) }}" aria-label="تفاصيل السيارة">←</a></div></div></article>

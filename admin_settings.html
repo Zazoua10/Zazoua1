@@ -1,2 +1,30 @@
-{% extends "admin_base.html" %}{% block admin_content %}<div class="admin-heading"><div><span class="eyebrow">SITE CONFIGURATION</span><h1>إعدادات الموقع</h1><p>عدّل بيانات المعرض والمحتوى الظاهر للعملاء.</p></div></div>
-<form method="post" class="admin-panel admin-form"><div class="form-grid"><label>اسم المعرض<input name="store_name" value="{{ s.store_name }}"></label><label>رقم واتساب دولي بدون +<input name="whatsapp" value="{{ s.whatsapp }}" placeholder="2010xxxxxxxx"></label><label>رقم الهاتف<input name="phone" value="{{ s.phone }}"></label><label>العنوان<input name="address" value="{{ s.address }}"></label><label class="full-field">عنوان الصفحة الرئيسية<input name="hero_title" value="{{ s.hero_title }}"></label><label class="full-field">وصف الصفحة الرئيسية<textarea name="hero_text" rows="3">{{ s.hero_text }}</textarea></label><label class="full-field">كلمة مرور إدارة جديدة (اختياري)<input type="password" name="new_password" minlength="8" placeholder="اتركها فارغة بدون تغيير"></label></div><button class="button">حفظ الإعدادات</button></form>{% endblock %}
+{% extends "admin_base.html" %}{% block admin_content %}
+<div class="admin-heading"><div><span class="eyebrow">SITE CONFIGURATION</span><h1>إعدادات الموقع</h1><p>كل النصوص والبيانات اللي بتظهر للعملاء من هنا.</p></div></div>
+<form method="post" class="admin-panel admin-form">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h2 class="section-title">بيانات المعرض</h2>
+<div class="form-grid">
+  <label>اسم المعرض<input name="store_name" value="{{ s.store_name }}"></label>
+  <label>رقم واتساب دولي بدون +<input name="whatsapp" value="{{ s.whatsapp }}" placeholder="2010xxxxxxxx"></label>
+  <label>رقم الهاتف<input name="phone" value="{{ s.phone }}"></label>
+  <label>العنوان<input name="address" value="{{ s.address }}"></label>
+  <label class="full-field">مواعيد العمل<input name="hours" value="{{ s.hours }}"></label>
+  <label>رابط فيسبوك<input name="facebook" value="{{ s.facebook }}" placeholder="https://facebook.com/..."></label>
+  <label>رابط إنستجرام<input name="instagram" value="{{ s.instagram }}" placeholder="https://instagram.com/..."></label>
+  <label class="full-field">خريطة المعرض (رابط التضمين Embed من خرائط جوجل)<input name="map_embed" value="{{ s.map_embed }}" placeholder="https://www.google.com/maps/embed?pb=..."><small>سيبه فاضي لو مش عايز خريطة.</small></label>
+</div>
+<h2 class="section-title">الصفحة الرئيسية</h2>
+<div class="form-grid">
+  <label class="full-field">عنوان الصفحة الرئيسية<input name="hero_title" value="{{ s.hero_title }}"></label>
+  <label class="full-field">وصف الصفحة الرئيسية<textarea name="hero_text" rows="3">{{ s.hero_text }}</textarea></label>
+</div>
+<h2 class="section-title">صفحة من نحن وتواصل معنا</h2>
+<div class="form-grid">
+  <label class="full-field">نص "من نحن"<textarea name="about_text" rows="5">{{ s.about_text }}</textarea></label>
+  <label class="full-field">نص صفحة "تواصل معنا"<textarea name="contact_text" rows="3">{{ s.contact_text }}</textarea></label>
+</div>
+<h2 class="section-title">كلمة المرور</h2>
+<div class="form-grid"><label class="full-field">كلمة مرور جديدة (اختياري)<input type="password" name="new_password" minlength="8" placeholder="اتركها فارغة بدون تغيير"></label></div>
+<button class="button">حفظ الإعدادات</button>
+</form>
+{% endblock %}

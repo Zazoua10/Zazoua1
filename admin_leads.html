@@ -1,0 +1,15 @@
+{% extends "admin_base.html" %}{% block admin_content %}
+<div class="admin-heading"><div><span class="eyebrow">LEADS</span><h1>طلبات العملاء</h1><p>تابع كل عميل من أول طلب لحد البيع.</p></div><a class="button" href="{{ url_for('admin_leads_export') }}">تصدير Excel</a></div>
+<form method="get" class="admin-filters"><input name="q" value="{{ q }}" placeholder="ابحث بالاسم أو الهاتف"><select name="status"><option value="">كل الحالات</option>{% for s in statuses %}<option value="{{ s }}" {% if status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select><button class="button" type="submit">بحث</button></form>
+<div class="admin-panel"><div class="table-wrap"><table><thead><tr><th>العميل</th><th>السيارة</th><th>رسالة</th><th>الحالة</th><th>التاريخ</th><th>إجراءات</th></tr></thead><tbody>
+{% for lead in leads %}<tr>
+  <td><strong>{{ lead.customer_name }}</strong><small><a href="tel:{{ lead.phone }}">{{ lead.phone }}</a> · <a href="https://wa.me/{{ lead.phone|replace('+','')|replace(' ','') }}" target="_blank" rel="noopener">واتساب</a></small></td>
+  <td>{{ lead.car_title or 'سيارة محذوفة' }}</td>
+  <td class="msg-cell">{{ lead.message or '—' }}</td>
+  <td><form method="post" action="{{ url_for('admin_lead_status', lead_id=lead.id) }}" class="inline-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <select name="status" class="status-select" onchange="this.form.submit()">{% for s in statuses %}<option value="{{ s }}" {% if (lead.status or 'جديد')==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></form></td>
+  <td>{{ lead.created_at }}</td>
+  <td><form method="post" action="{{ url_for('admin_lead_delete', lead_id=lead.id) }}" class="inline-form" onsubmit="return confirm('تحذف الطلب ده؟')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger-link">حذف</button></form></td>
+</tr>{% else %}<tr><td colspan="6">مفيش طلبات مطابقة.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
